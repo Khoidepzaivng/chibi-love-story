@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>Chibi Love Story</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 1080px;
+      height: 1920px;
+      background: #4A148C;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+    .world {
+      width: 1080px;
+      height: 1920px;
+      position: relative;
+    }
+    .moon {
+      position: absolute;
+      top: 80px; left: 900px;
+      width: 100px; height: 100px;
+      background: #FFD700;
+      border-radius: 50%;
+      box-shadow: 0 0 30px #FFD700;
+      animation: moonGlow 3s ease-in-out infinite;
+    }
+    @keyframes moonGlow { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.7; transform: scale(1.1); } }
+    .street {
+      position: absolute;
+      bottom: 1520px;
+      width: 1080px;
+      height: 100px;
+      background: #E0E0E0;
+      border-top: 2px solid #C0C0C0;
+    }
+    .cherry-tree {
+      position: absolute;
+      bottom: 1200px;
+      left: 200px;
+      width: 150px; height: 200px;
+      background: #7B3F00;
+      border-radius: 0 0 50% 50%;
+      padding: 20px 0;
+      color: white;
+      text-align: center;
+    }
+    .blossom {
+      position: absolute;
+      width: 8px; height: 8px;
+      background: #FF69B4;
+      border-radius: 50%;
+      animation: fallBlossom 4s linear infinite;
+    }
+    @keyframes fallBlossom {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(800px) scale(0.5); opacity: 0; }
+    }
+    .star {
+      position: absolute;
+      width: 3px; height: 3px;
+      background: white;
+      border-radius: 50%;
+    }
+    .haneul {
+      position: absolute;
+      bottom: 200px; left: 400px;
+      width: 150px; height: 200px;
+      background: #FFD1DC;
+      border: 3px solid #BB8FCE;
+      border-radius: 50%;
+      /* Cat ears */
+      &::after {
+        content: '';
+        position: absolute;
+        top: -30px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 20px; height: 25px;
+        background: #BB8FCE;
+        border-radius: 50px 20px 0 0;
+      }
+      /* Eyes */
+      .eyes { position: absolute; top: 40px; width: 80px; height: 40px; display: flex; justify-content: space-between; }
+      .eye { width: 30px; height: 30px; background: white; border-radius: 50%; position: relative; }
+      .eye .highlight { position: absolute; top: 5px; left: 5px; width: 8px; height: 8px; background: white; border-radius: 50%; }
+      /* Nose */
+      .nose { position: absolute; top: 80px; left: 50%; transform: translateX(-50%); width: 8px; height: 8px; background: #FF69B4; border-radius: 50%; }
+      /* Whiskers */
+      .whiskers { position: absolute; top: 100px; left: 20px; display: flex; gap: 8px; }
+      .whisker { width: 15px; height: 2px; background: #666; }
+      /* Blush */
+      .blush { position: absolute; top: 50px; width: 20px; height: 20px; background: #FF69B4; border-radius: 50%; left: 20px; right: 20px; }
+      /* Mouth */
+      .mouth { position: absolute; top: 110px; left: 50%; transform: translateX(-50%); width: 20px; height: 8px; background: #FF69B4; border-radius: 2px; }
+      /* Hair/bun */
+      .hair { position: absolute; top: -20px; left: 50%; transform: translateX(-50%); width: 40px; height: 50px; background: #BB8FCE; border-radius: 0 0 30px 30px; }
+    }
+    .fox {
+      position: absolute;
+      bottom: 250px; left: 700px;
+      width: 130px; height: 150px;
+      background: #C8E6FF;
+      border: 2px solid #FF69B4;
+      border-radius: 50%;
+      /* Fox ears */
+      &::after { content: ''; position: absolute; top: -25px; left: 50%; transform: translateX(-50%); width: 18px; height: 20px; background: #FF69B4; border-radius: 10px 15px 0 0; }
+      /* Eyes */
+      .eyes { position: absolute; top: 40px; width: 80px; height: 40px; display: flex; justify-content: space-between; }
+      .eye { width: 30px; height: 30px; background: white; border-radius: 50%; position: relative; }
+      .eye .highlight { position: absolute; top: 3px; left: 5px; width: 8px; height: 8px; background: white; border-radius: 50%; }
+      /* Snout */
+      .snout { position: absolute; top: 85px; left: 50%; transform: translateX(-50%); width: 15px; height: 10px; background: #8B4513; border-radius: 3px 3px 0 0; }
+      /* Smile */
+      .mouth { position: absolute; top: 110px; left: 50%; transform: translateX(-50%); width: 25px; height: 8px; border: 3px solid #FF69B4; border-radius: 0 15px 15px 0; }
+      .mouth::after { content: ''; position: absolute; top: 50%; left: -10px; width: 5px; height: 5px; background: #FF69B4; border-radius: 50%; }
+      /* Cheeks */
+      .cheeks { position: absolute; top: 55px; width: 15px; height: 15px; background: #FF69B4; border-radius: 50%; left: 25px; right: 25px; }
+      /* Hair */
+      .hair { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); width: 50px; height: 40px; background: #8B4513; border-radius: 20px; }
+    }
+    .grandma {
+      position: absolute;
+      bottom: 300px; left: 100px;
+      width: 140px; height: 160px;
+      background: #F8F9FA;
+      border: 3px solid #8B4513;
+      border-radius: 50%;
+      /* Ears */
+      &::after { content: ''; position: absolute; top: -40px; left: 50%; transform: translateX(-50%); width: 25px; height: 30px; background: #8B4513; border-radius: 10px 15px 0 0; }
+      /* Eyes */
+      .eyes { position: absolute; top: 50px; width: 70px; height: 30px; display: flex; justify-content: space-between; }
+      .eye { width: 25px; height: 20px; background: #EEE; border-radius: 3px; position: relative; }
+      .twinkle { position: absolute; top: 3px; left: 3px; width: 5px; height: 5px; background: #FFD700; border-radius: 50%; }
+      /* Nose */
+      .nose { position: absolute; top: 100px; left: 50%; transform: translateX(-50%); width: 6px; height: 6px; background: #8B4513; border-radius: 50%; }
+      /* Smile */
+      .mouth { position: absolute; top: 120px; left: 50%; transform: translateX(-50%); width: 30px; height: 10px; background: #8B4513; border-radius: 5px; }
+      /* Shawl */
+      .shawl { position: absolute; top: -30px; left: 50%; transform: translateX(-50%); width: 80px; height: 60px; background: #8B4513; opacity: 0.8; border-radius: 10px; }
+    }
+    .cue { position: absolute; bottom: 50px; left: 50%; transform: translateX(-50%); font-size: 14px; color: #666; background: rgba(255,255,255,0.8); padding: 8px 16px; border-radius: 20px; backdrop-filter: blur(5px); opacity: 0; transition: opacity 0.3s; }
+    .visible { opacity: 1; }
+    /* Animation containers */
+    . char-anim { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+    /* Keyframe animations */
+    @keyframes walk { from { left: -200px; } to { left: 800px; } }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+    @keyframes confused { 0% { transform: rotate(0deg); } 50% { transform: rotate(-5deg); } 100% { transform: rotate(5deg); } }
+    @keyrames point { 0% { transform: rotate(0deg); } 50% { transform: rotate(-45deg); } 100% { transform: rotate(0deg); } }
+    @keyframes wink { 0% { eye-open: 1; } 50% { eye-open: 0; } 100% { eye-open: 1; } }
+    @keyframes wave { 0% { transform: rotate(0deg); } 50% { transform: rotate(30deg); } 100% { transform: rotate(0deg); } }
+    @keyframes make-heart { 0% { gap: 40px; } 50% { gap: 20px; } 100% { gap: 40px; } }
+    @keyframes head-shake { 0% { transform: rotate(0deg); } 20% { transform: rotate(-15deg); } 40% { transform: rotate(15deg); } 60% { transform: rotate(-10deg); } 80% { transform: rotate(10deg); } 100% { transform: rotate(0deg); } }
+  </style>
+</head>
+<body>
+  <div class="world">
+    <div class="moon"></div>
+    <div class="street"></div>
+    <div class="cherry-tree">Cherry Blossom Tree</div>
+    <!-- Falling blossoms -->
+    <div class="blossom" style="left: 300px; animation-delay: 0s;"></div>
+    <div class="blossom" style="left: 700px; animation-delay: 1s;"></div>
+    <div class="blossom" style="left: 500px; animation-delay: 2s;"></div>
+    <div class="star" style="left: 100px; top: 50px; animation: float 6s infinite;"></div>
+    <div class="star" style="left: 500px; top: 100px; animation: float 6s infinite;"></div>
+    <div class="star" style="left: 900px; top: 150px; animation: float 6s infinite;"></div>
+    
+    <!-- Haneul (cat girl) -->
+    <div class="haneul" id="haneul">
+      <div class="eyes">
+        <div class="eye left"><div class="highlight"></div></div>
+        <div class="eye right"><div class="highlight"></div></div>
+      </div>
+      .blush { left: 20px; right: 20px; }
+      .mouth {}
+      .hair {}
+    </div>
+    
+    <!-- Fox boy -->
+    <div class="fox" id="fox"></div>
+    
+    <!-- Grandma -->
+    <div class="grandma" id="grandma"></div>
+    
+    <!-- Cue banner -->
+    <div class="cue" id="cue">Cute story about feelings</div>
+  </div>
+
+  <script>
+    // Timeline for 60 seconds
+    const TOTAL = 60;
+    const fps = 30;
+    const frames = TOTAL * fps;
+    
+    // Haneul walk animation
+    const haneul = document.getElementById('haneul');
+    const fox = document.getElementById('fox');
+    const grandma = document.getElementById('grandma');
+    const cue = document.getElementById('cue');
+    
+    // 0-5s: Haneul walks happily
+    haneul.style.transition = `left 5s ease-out, opacity 5s ease-out`;
+    haneul.style.left = '800px';
+    
+    // 3s: Blush appears
+    setTimeout(() => {
+      const blush = haneul.querySelector('.blush');
+      if (blush) blush.style.opacity = '1';
+    }, 3000);
+    
+    // 5-18s: Fox approaches in slow motion
+    setTimeout(() => {
+      fox.style.transition = `left 13s ease-out`;
+      fox.style.left = '500px';
+      // Add romantic sparkles effect
+      for (let i = 0; i < 10; i++) {
+        const sparkle = document.createElement('div');
+        sparkle.style.cssText = `position: absolute; width: 8px; height: 8px; background: #FF69B4; border-radius: 50%; pointer-events: none;`;
+        sparkle.style.left = `${700 + Math.random() * 100}px`;
+        sparkle.style.top = `${250 + Math.random() * 100}px`;
+        document.querySelector('.world').appendChild(sparkle);
+        setTimeout(() => sparkle.remove(), 13000);
+      }
+    }, 5000);
+    
+    // 5s: Fox stops, Haneul daydreams
+    setTimeout(() => {
+      // Add daydream hearts
+      for (let i = 0; i < 8; i++) {
+        const heart = document.createElement('div');
+        heart.style.cssText = `position: absolute; width: 20px; height: 20px; background: #FF69B4; transform: rotate(${i * 45}deg); pointer-events: none;`;
+        heart.style.left = `${400 + Math.random() * 100}px`;
+        heart.style.top = `${200 + Math.random() * 50}px`;
+        document.querySelector('.world').appendChild(heart);
+        setTimeout(() => { heart.style.opacity = '0'; heart.remove(); }, 1500);
+      }
+    }, 5000);
+    
+    // 18-30s: Hand reach and confusion
+    setTimeout(() => {
+      // Haneul reaches out
+      haneul.style.transition = `top 2s ease-out`;
+      haneul.style.top = '150px';
+      // Fox looks confused
+      fox.style.transition = `transform 1s ease`;
+      fox.style.transform = `rotate(-10deg)`;
+    }, 18000);
+    
+    // 30-42s: Grandma enters and laughs
+    setTimeout(() => {
+      grandma.style.transition = `left 2s ease-in`;
+      grandma.style.left = `100px`;
+      // Laugh animation
+      cue.textContent = 'Haha!';
+      setTimeout(() => { cue.textContent = 'Cute story about feelings'; }, 2000);
+      // Haneul freezes and turns to "stone"
+      haneul.style.transition = `all 1s ease`;
+      haneul.style.borderColor = `#666`;
+      haneul.style.boxShadow = `0 0 10px #666`;
+      // Fox runs away
+      fox.style.transition = `left 3s ease-out`;
+      fox.style.left = `1000px`;
+    }, 30000);
+    
+    // 42-55s: Haneul recovers and educates
+    setTimeout(() => {
+      haneul.style.transition = `all 1s ease`;
+      haneul.style.borderColor = `#BB8FCE`;
+      haneul.style.boxShadow = `none`;
+      cue.textContent = 'Haneul teaches about feelings';
+      // Point at sign and self
+      setTimeout(() => { cue.textContent = 'Bấm nút để biết thêm'; }, 1000);
+    }, 42000);
+    
+    // 55-60s: Close-up ending
+    setTimeout(() => {
+      // Zoom effect (simulate close-up)
+      const world = document.querySelector('.world');
+      world.style.transition = `transform 1s ease-in-out`;
+      world.style.transform = `scale(1.2)`;
+      // Wink
+      const eyes = haneul.querySelectorAll('.eye');
+      if (eyes[0]) eyes[0].style.transform = `rotate(-45deg)`;
+      // Wave
+      const wave = document.createElement('div');
+      wave.style.cssText = `position: absolute; bottom: 100px; left: 50%; transform: translateX(-50%) rotate(30deg); width: 30px; height: 30px; background: #FF69B4; border-radius: 50%; pointer-events: none;`;
+      document.querySelector('.world').appendChild(wave);
+      setTimeout(() => { wave.remove(); }, 1000);
+      // Heart gesture
+      const heart = document.createElement('div');
+      heart.style.cssText = `position: absolute; bottom: 150px; left: 50%; transform: translateX(-50%); width: 30px; height: 30px; background: #FF69B4; clip-path: polygon(50% 0%, 0% 100%, 100% 100%); pointer-events: none;`;
+      document.querySelector('.world').appendChild(heart);
+      setTimeout(() => { heart.remove(); }, 500);
+      // Head shake
+      haneul.style.transition = `transform 0.5s ease`;
+      haneul.style.transform = `rotate(-10deg)`;
+      setTimeout(() => { haneul.style.transform = `rotate(0deg)`; }, 500);
+      // Cherry blossoms falling
+      for (let i = 0; i < 15; i++) {
+        const petal = document.createElement('div');
+        petal.style.cssText = `position: absolute; width: 8px; height: 8px; background: #FF69B4; border-radius: 50%; pointer-events: none; left: ${Math.random() * 1000}px; top: -20px; animation: fall 6s linear forwards;`;
+        petal.style.animationDelay = `${i * 0.2}s`;
+        document.querySelector('.world').appendChild(petal);
+        setTimeout(() => { petal.remove(); }, 6000);
+      }
+    }, 55000);
+    
+    // Float animation for stars
+    setInterval(() => {
+      const stars = document.querySelectorAll('.star');
+      stars.forEach(s => {
+        s.style.top = `${parseFloat(s.style.top) + 1}px`;
+        if (parseFloat(s.style.top) > 1920) {
+          s.style.top = `-20px`;
+          s.style.left = `${Math.random() * 1080}px`;
+        }
+      });
+    }, 50);
+    
+    // Fall animation for petals
+    // (handled by inline CSS above)
+  </script>
+</body>
+</html>

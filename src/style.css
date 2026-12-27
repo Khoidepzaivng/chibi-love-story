@@ -1,0 +1,645 @@
+// Chibi Love Story — Pixar-style chibi 3D animation styles
+// Vertical 1080×1920, 30fps, pastel theme
+
+:root {
+  --pastel-pink: #FFD1DC;
+  --pastel-blue: #C8E6FF;
+  --pastel-purple: #D6BCFB;
+  --pastel-yellow: #FFF5B8;
+  --soft-white: #F8F9FA;
+  --cute-pink: #FF69B4;
+  --cute-purple: #BB8FCE;
+  --night-sky: #4A148C;
+  --moonlight: #FFD700;
+  --cherry-blossom: #FF69B4;
+  --cute-brown: #8B4513;
+  --text-primary: #333333;
+  --text-secondary: #666666;
+}
+
+/* Main canvas */
+body {
+  margin: 0;
+  padding: 0;
+  width: 1080px;
+  height: 1920px;
+  background: var(--night-sky);
+  font-family: 'Baloo 2', sans-serif;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Background world */
+.world {
+  width: 1080px;
+  height: 1920px;
+  position: relative;
+}
+
+/* Soft lighting overlay */
+.world::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1080px;
+  height: 1920px;
+  background: rgba(255,255,255,0.03);
+  pointer-events: none;
+}
+
+/* Moon */
+.moon {
+  position: absolute;
+  top: 80px;
+  left: 900px;
+  width: 100px;
+  height: 100px;
+  background: var(--moonlight);
+  border-radius: 50%;
+  box-shadow: 0 0 30px var(--moonlight);
+  animation: moonGlow 3s ease-in-out infinite;
+}
+
+@keyframes moonGlow {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.1); }
+}
+
+/* Cherry blossom trees */
+.cherry-tree {
+  position: absolute;
+  bottom: 1200px;
+  left: 200px;
+  width: 150px;
+  height: 200px;
+  background: #7B3F00;
+  border-radius: 0 0 50% 50%;
+  padding: 20px 0;
+}
+
+/* Blossoms */
+.blossom {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: var(--cherry-blossom);
+  border-radius: 50%;
+  animation: fallBlossom 4s linear infinite;
+}
+
+@keyframes fallBlossom {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(800px) scale(0.5); opacity: 0; }
+}
+
+/* Street */
+.street {
+  position: absolute;
+  bottom: 1520px;
+  width: 1080px;
+  height: 100px;
+  background: #E0E0E0;
+  border-top: 2px solid #C0C0C0;
+}
+
+/* Character container */
+.character {
+  position: absolute;
+  width: 150px;
+  height: 200px;
+  pointer-events: none;
+  transform-origin: center bottom;
+}
+
+/* Haneul: baby cat girl */
+.haneul {
+  bottom: 200px;
+  left: 400px;
+  /* Cat ears */
+  .cat-ears {
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 20px;
+  }
+  .cat-ear-left {
+    @include catEar(0, 0, var(--cute-purple));
+  }
+  .cat-ear-right {
+    @include catEar(0, 0, var(--cute-purple));
+  }
+  /* Face */
+  .face {
+    position: relative;
+    width: 120px;
+    height: 140px;
+    background: var(--pastel-pink);
+    border-radius: 50%;
+    border: 3px solid var(--pastel-purple);
+    /* Eyes */
+    .eyes {
+      position: absolute;
+      top: 40px;
+      width: 80px;
+      height: 40px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .eye {
+      width: 30px;
+      height: 30px;
+      background: white;
+      border-radius: 50%;
+      position: relative;
+    }
+    .eye-highlight {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      width: 8px;
+      height: 8px;
+      background: white;
+      border-radius: 50%;
+    }
+    /* Nose */
+    .nose {
+      position: absolute;
+      top: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 8px;
+      height: 8px;
+      background: var(--cute-pink);
+      border-radius: 50%;
+    }
+    /* Whiskers */
+    .whiskers {
+      position: absolute;
+      top: 100px;
+      left: 20px;
+      width: 40px;
+      display: flex;
+      gap: 8px;
+    }
+    .whisker {
+      width: 15px;
+      height: 2px;
+      background: var(--text-secondary);
+    }
+    /* Blush */
+    .blush {
+      position: absolute;
+      top: 50px;
+      width: 20px;
+      height: 20px;
+      background: var(--cute-pink);
+      border-radius: 50%;
+      left: 20px;
+      .blush-right {
+        left: auto;
+        right: 20px;
+      }
+    }
+    /* Mouth */
+    .mouth {
+      position: absolute;
+      top: 110px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 20px;
+      height: 8px;
+      background: var(--cute-pink);
+      border-radius: 2px;
+    }
+    /* Hair/bun */
+    .hair {
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 50px;
+      background: var(--pastel-purple);
+      border-radius: 0 0 30px 30px;
+    }
+    .flower-pin {
+      @include flowerPin(20, -30, 15);
+    }
+  }
+}
+
+/* Fox boy: Minho */
+.fox {
+  bottom: 250px;
+  left: 700px;
+  /* Ears */
+  .fox-ears {
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 15px;
+  }
+  .fox-ear-left {
+    @include foxEar(0, 0, var(--cute-purple));
+  }
+  .fox-ear-right {
+    @include foxEar(0, 0, var(--cute-purple));
+  }
+  /* Face */
+  .face {
+    position: relative;
+    width: 130px;
+    height: 150px;
+    background: var(--pastel-blue);
+    border-radius: 50%;
+    border: 2px solid var(--cute-purple);
+    /* Eyes */
+    .eyes {
+      position: absolute;
+      top: 40px;
+      width: 80px;
+      height: 40px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .eye {
+      width: 30px;
+      height: 30px;
+      background: white;
+      border-radius: 50%;
+      position: relative;
+    }
+    .eye-highlight {
+      position: absolute;
+      top: 3px;
+      left: 5px;
+      width: 8px;
+      height: 8px;
+      background: white;
+      border-radius: 50%;
+    }
+    /* Snout */
+    .snout {
+      position: absolute;
+      top: 85px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 15px;
+      height: 10px;
+      background: var(--cute-brown);
+      border-radius: 3px 3px 0 0;
+    }
+    /* Mouth - kind smile */
+    .mouth {
+      position: absolute;
+      top: 110px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 25px;
+      height: 8px;
+      border: 3px solid var(--cute-pink);
+      border-radius: 0 15px 15px 0;
+      &:after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: -10px;
+        width: 5px;
+        height: 5px;
+        background: var(--cute-pink);
+        border-radius: 50%;
+      }
+    }
+    /* Cheeks */
+    .cheeks {
+      position: absolute;
+      top: 55px;
+      width: 15px;
+      height: 15px;
+      background: var(--cute-pink);
+      border-radius: 50%;
+      left: 25px;
+      .cheek-right {
+        left: auto;
+        right: 25px;
+      }
+    }
+    /* Hair */
+    .hair {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 50px;
+      height: 40px;
+      background: var(--cute-brown);
+      border-radius: 20px;
+    }
+  }
+}
+
+/* Grandma: old rabbit */
+.grandma {
+  bottom: 300px;
+  left: 100px;
+  /* Ears */
+  .ears {
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 25px;
+  }
+  .ear-left {
+    @include pointyEar(0, 0, var(--cute-brown));
+  }
+  .ear-right {
+    @include pointyEar(0, 0, var(--cute-brown));
+  }
+  /* Face */
+  .face {
+    position: relative;
+    width: 140px;
+    height: 160px;
+    background: var(--soft-white);
+    border-radius: 50%;
+    border: 3px solid var(--cute-brown);
+    /* Eyes - small and twinkly */
+    .eyes {
+      position: absolute;
+      top: 50px;
+      width: 70px;
+      height: 30px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .eye {
+      width: 25px;
+      height: 20px;
+      background: #EEE;
+      border-radius: 3px;
+      position: relative;
+    }
+    .twinkle {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 5px;
+      height: 5px;
+      background: var(--moonlight);
+      border-radius: 50%;
+    }
+    /* Nose */
+    .nose {
+      position: absolute;
+      top: 100px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 6px;
+      height: 6px;
+      background: var(--cute-brown);
+      border-radius: 50%;
+    }
+    /* Mouth - happy laugh */
+    .mouth {
+      position: absolute;
+      top: 120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 30px;
+      height: 10px;
+      background: var(--cute-brown);
+      border-radius: 5px;
+    }
+    /* Shawl */
+    .shawl {
+      position: absolute;
+      top: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 60px;
+      background: var(--cute-brown);
+      border-radius: 10px;
+      opacity: 0.8;
+    }
+    /* Purse */
+    .purse {
+      position: absolute;
+      top: 30px;
+      left: -20px;
+      width: 25px;
+      height: 30px;
+      background: var(--pastel-purple);
+      border-radius: 3px 3px 0 0;
+    }
+    /* Walking stick */
+    .stick {
+      position: absolute;
+      top: 60px;
+      left: 30px;
+      width: 20px;
+      height: 50px;
+      background: var(--cute-brown);
+    }
+    /* Hair */
+    .hair {
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 30px;
+      height: 40px;
+      background: var(--cute-brown);
+      border-radius: 15px 15px 20px 20px;
+    }
+  }
+}
+
+/* Educational overlay (subtle) */
+.educational {
+  position: absolute;
+  bottom: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Baloo 2', sans-serif;
+  font-size: 14px;
+  color: var(--text-secondary);
+  background: var(--soft-white);
+  padding: 8px 16px;
+  border-radius: 20px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+/* Caption container (no text, only visual cues) */
+.cue {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 40px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  pointer-events: none;
+}
+
+/* Animation container */
+.animation {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+}
+
+/* Focus ring for close-up */
+.focus-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1080px;
+  height: 1920px;
+  background: rgba(255,255,255,0.05);
+  pointer-events: none;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+}
+
+/* Entrance effects */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+/* Heart beat */
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+.heart-beat {
+  animation: heartBeat 1s ease-in-out;
+}
+
+/* Sparkle */
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+.sparkle {
+  animation: sparkle 0.5s ease-in-out;
+}
+
+/* Walk animation */
+@keyframes walk {
+  0% { transform: translateX(0) rotate(0deg); }
+  100% { transform: translateX(800px) rotate(10deg); }
+}
+
+.walk-animation {
+  animation: walk 3s linear infinite;
+}
+
+/* Blush animation */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.blink {
+  animation: blink 2s infinite;
+}
+
+/* Confused look */
+@keyframes confused {
+  0% { transform: rotate(0deg); }
+  50% { transform: rotate(-5deg); }
+  100% { transform: rotate(5deg); }
+}
+
+.confused {
+  animation: confused 1s ease-in-out infinite;
+}
+
+/* Point gesture */
+@keyframes point {
+  0% { finger extend: 0; }
+  50% { finger extend: 1; }
+  100% { finger extend: 0; }
+}
+
+.point {
+  animation: point 0.5s ease-in-out;
+}
+
+/* Wink animation */
+@keyframes wink {
+  0% { eye-open: 1; }
+  50% { eye-open: 0; }
+  100% { eye-open: 1; }
+}
+
+.wink {
+  animation: wink 0.5s ease-in-out;
+}
+
+/* Wave animation */
+@keyframes wave {
+  0% { hand-angle: 0deg; }
+  50% { hand-angle: 45deg; }
+  100% { hand-angle: 0deg; }
+}
+
+.wave {
+  animation: wave 0.8s ease-in-out;
+}
+
+/* Make heart */
+@keyframes make-heart {
+  0% { hand-distance: 50px; }
+  50% { hand-distance: 20px; }
+  100% { hand-distance: 50px; }
+}
+
+.make-heart {
+  animation: make-heart 0.5s ease-in-out;
+}
+
+/* Head shake */
+@keyframes head-shake {
+  0% { rotate: 0deg; }
+  20% { rotate: -15deg; }
+  40% { rotate: 15deg; }
+  60% { rotate: -10deg; }
+  80% { rotate: 10deg; }
+  100% { rotate: 0deg; }
+}
+
+.head-shake {
+  animation: head-shake 0.5s ease-in-out;
+}
